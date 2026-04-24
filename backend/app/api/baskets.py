@@ -2,6 +2,7 @@ from flask import request, jsonify, g
 from . import api_bp
 from ..models.basket import Basket
 from ..auth.decorators import require_auth
+from ..data.templates_seed import BASKET_TEMPLATES
 
 
 @api_bp.route("/baskets", methods=["POST"])
@@ -58,6 +59,17 @@ def list_baskets():
     total = Basket.count_by_household(household_id)
 
     return jsonify({"baskets": baskets, "total": total, "limit": limit, "skip": skip}), 200
+
+
+@api_bp.route("/baskets/templates", methods=["GET"])
+def get_basket_templates():
+    """
+    Return the 3 pre-defined template baskets.
+    No auth required — templates are static catalog data.
+    Returns 200 {"templates": [...]}
+    Each template: {id, name, description, items: [{product_name, quantity}]}
+    """
+    return jsonify({"templates": BASKET_TEMPLATES}), 200
 
 
 @api_bp.route("/baskets/<basket_id>", methods=["GET"])
