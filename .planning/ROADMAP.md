@@ -114,12 +114,12 @@ Plans:
   4. Shelf life override includes an item if `(last_purchase_date + avg_shelf_life_days) <= today + 7`
   5. `GET /api/predictions/insights` returns per-product purchase frequency strings (e.g. "you buy milk every 6 days")
   6. User can accept the predicted basket (saves it as a new basket) via `POST /api/baskets` with predicted items
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 05-01: Frequency analysis algorithm — aggregate purchase history per product per household
-- [ ] 05-02: Shelf life override logic + confidence scoring (high/medium/low thresholds)
-- [ ] 05-03: GET /api/predictions/next + GET /api/predictions/insights endpoints
+- [x] 05-01-PLAN.md — Frequency analysis: Prediction model with get_purchase_history() and compute_frequency()
+- [x] 05-02-PLAN.md — Shelf life override + confidence scoring: predict() and score_confidence() methods
+- [x] 05-03-PLAN.md — API layer: GET /api/predictions/next + GET /api/predictions/insights + wiring
 
 ---
 
@@ -229,7 +229,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 2. Authentication | 3/3 | Complete | 2026-04-24 |
 | 3. Product Catalog | 3/3 | Complete | 2026-04-24 |
 | 4. Basket Management | 3/3 | Complete | 2026-04-24 |
-| 5. Prediction Engine | 0/3 | Not started | - |
+| 5. Prediction Engine | 3/3 | Complete | 2026-04-24 |
 | 6. Price Comparison | 0/3 | Not started | - |
 | 7. Frontend Shell | 0/3 | Not started | - |
 | 8. Frontend Basket UI | 0/3 | Not started | - |
@@ -238,4 +238,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 ---
 *Roadmap created: 2026-04-24*
-*Last updated: 2026-04-24 — Phase 4 complete (12/30 plans total, 12 executed)*
+*Last updated: 2026-04-24 — Phase 5 complete (15/30 plans total)*

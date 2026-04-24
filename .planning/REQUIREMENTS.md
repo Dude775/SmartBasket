@@ -31,12 +31,12 @@
 
 ### Prediction Engine
 
-- [ ] **PRED-01**: System generates a predicted next basket after household has 3+ saved baskets
-- [ ] **PRED-02**: Prediction based on purchase frequency (avg days between appearances) per product
-- [ ] **PRED-03**: Shelf life override: item predicted if (last purchase date + shelf life) <= today + 7 days
-- [ ] **PRED-04**: Each predicted item shows a confidence score (high/medium/low)
-- [ ] **PRED-05**: User can view predicted basket and accept/modify it
-- [ ] **PRED-06**: System shows prediction insights (e.g. "you buy milk every 6 days")
+- [x] **PRED-01**: System generates a predicted next basket after household has 3+ saved baskets
+- [x] **PRED-02**: Prediction based on purchase frequency (avg days between appearances) per product
+- [x] **PRED-03**: Shelf life override: item predicted if (last purchase date + shelf life) <= today + 7 days
+- [x] **PRED-04**: Each predicted item shows a confidence score (high/medium/low)
+- [x] **PRED-05**: User can view predicted basket and accept/modify it
+- [x] **PRED-06**: System shows prediction insights (e.g. "you buy milk every 6 days")
 
 ### Price Comparison
 
@@ -121,12 +121,12 @@ Requirements with dual-phase assignments are delivered in the backend phase and 
 | BSKT-04 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Complete |
 | BSKT-05 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Complete |
 | BSKT-06 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Complete |
-| PRED-01 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
-| PRED-02 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
-| PRED-03 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
-| PRED-04 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
-| PRED-05 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
-| PRED-06 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
+| PRED-01 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Complete |
+| PRED-02 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Complete |
+| PRED-03 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Complete |
+| PRED-04 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Complete |
+| PRED-05 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Complete |
+| PRED-06 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Complete |
 | PRICE-01 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
 | PRICE-02 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
 | PRICE-03 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
