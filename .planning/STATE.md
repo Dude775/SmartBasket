@@ -5,21 +5,21 @@
 See: .planning/PROJECT.md (updated 2026-04-24)
 
 **Core value:** Time saving — smart auto-generated weekly grocery list for Israeli families
-**Current focus:** Phase 6 — Price Comparison (2/3 plans done)
+**Current focus:** Phase 7 — Frontend Shell (next phase)
 
 ## Current Position
 
-Phase: 6 of 10 (Price Comparison) — In progress
-Plan: 2 of 3 in current phase (done: 06-01, 06-02)
-Status: In progress
-Last activity: 2026-04-24 — Completed 06-02-PLAN.md (Price comparison API endpoints)
+Phase: 6 of 10 (Price Comparison) — COMPLETE
+Plan: 3 of 3 in current phase (done: 06-01, 06-02, 06-03)
+Status: Phase complete
+Last activity: 2026-04-24 — Completed 06-03-PLAN.md (v2 comments + end-to-end verification)
 
-Progress: [██████░░░░] 57% (17/30 plans)
+Progress: [███████░░░] 60% (18/30 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 15
+- Total plans completed: 18
 - Average duration: ~4 min
 - Total execution time: ~0.5 hours
 
@@ -32,9 +32,10 @@ Progress: [██████░░░░] 57% (17/30 plans)
 | 03-product-catalog | 3/3 COMPLETE | ~15 min | ~5 min |
 | 04-basket-management | 3/3 COMPLETE | ~11 min | ~3.7 min |
 | 05-prediction-engine | 3/3 COMPLETE | ~7 min | ~2.3 min |
+| 06-price-comparison | 3/3 COMPLETE | ~5 min | ~1.7 min |
 
 **Recent Trend:**
-- Last 3 plans: 05-01 (~2.5 min), 05-02 (~2.5 min), 05-03 (~2 min)
+- Last 3 plans: 06-01 (~2 min), 06-02 (~2 min), 06-03 (~1.5 min)
 - Trend: Accelerating — short focused plans executing fast
 
 *Updated after each plan completion*
@@ -86,6 +87,9 @@ Recent decisions affecting current work:
 - Price API: /prices/compare requires auth (basket is household-private); /prices/product/:id no auth (global data)
 - Price API: tie on chain total → both chains marked cheapest: true (intentional — true tie = either is valid)
 - Price API: _build_compare_response() pure function separates computation from HTTP layer
+- Price v2: branch_id=None in v1; v2 will use branch identifier strings for store-level pricing
+- Price v2: promo_price=None in v1; v2 will pull real sale prices from IL supermarket XML feeds
+- Price v2: compound index migration path documented in ensure_indexes() — no schema changes needed for 49 chains
 
 ### Pending Todos
 
@@ -97,6 +101,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 06-02-PLAN.md (Price comparison API endpoints)
-Stopped at: Phase 6 plan 2 complete — continue with 06-03
-Resume file: None — continue with 06-03-PLAN.md
+Last session: 2026-04-24 — Completed 06-03-PLAN.md (Phase 6 complete)
+Stopped at: Phase 6 COMPLETE — ready for Phase 7 (Frontend Shell)
+Resume file: None — run /gsd:plan-phase 7 for next phase
