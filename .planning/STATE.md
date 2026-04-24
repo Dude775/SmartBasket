@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-04-24)
 
 **Core value:** Time saving — smart auto-generated weekly grocery list for Israeli families
-**Current focus:** Phase 4 — Basket Management (CRUD, templates, history)
+**Current focus:** Phase 4 — Basket Management COMPLETE → ready for Phase 5
 
 ## Current Position
 
-Phase: 4 of 10 (Basket Management) — In progress
-Plan: 2 of 3 in phase (done: 04-01, 04-02)
-Status: In progress — 04-02 complete, continue with 04-03 (basket history)
-Last activity: 2026-04-24 — Completed 04-02-PLAN.md (Template baskets seed + GET /api/baskets/templates)
+Phase: 4 of 10 (Basket Management) — COMPLETE
+Plan: 3 of 3 in phase (all done: 04-01, 04-02, 04-03)
+Status: Phase complete — ready for Phase 5
+Last activity: 2026-04-24 — Completed 04-03-PLAN.md (draft lifecycle pre-implemented in 04-01)
 
-Progress: [████░░░░░░] 37% (11/30 plans)
+Progress: [████░░░░░░] 40% (12/30 plans)
 
 ## Performance Metrics
 
@@ -30,7 +30,7 @@ Progress: [████░░░░░░] 37% (11/30 plans)
 | 01-foundation | 3/3 COMPLETE | 14 min | 4.7 min |
 | 02-authentication | 3/3 COMPLETE | ~12 min | ~4 min |
 | 03-product-catalog | 3/3 COMPLETE | ~15 min | ~5 min |
-| 04-basket-management | 2/3 in progress | ~11 min | ~5.5 min |
+| 04-basket-management | 3/3 COMPLETE | ~11 min | ~3.7 min |
 
 **Recent Trend:**
 - Last 3 plans: 02-02 (~5 min), 02-03 (~4 min), 03-01 (~8 min)
@@ -82,6 +82,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 04-02-PLAN.md (Template baskets seed + GET /api/baskets/templates)
-Stopped at: Phase 4, plan 04-02 complete — continue with 04-03 (basket history)
-Resume file: None — continue with 04-03-PLAN.md
+Last session: 2026-04-24 — Completed 04-03-PLAN.md (Phase 4 complete)
+Stopped at: Phase 4 complete — all 3 plans done
+Resume file: None — continue with Phase 5 (Prediction Engine)

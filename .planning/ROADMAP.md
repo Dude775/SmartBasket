@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - Docker Compose, Flask skeleton, MongoDB connection, health endpoint
 - [x] **Phase 2: Authentication** - Register/login endpoints, JWT, household model, bcrypt
 - [x] **Phase 3: Product Catalog** - Product model, ~200 Hebrew seed data, search endpoint
-- [ ] **Phase 4: Basket Management** - CRUD baskets, 3 template sizes, basket history
+- [x] **Phase 4: Basket Management** - CRUD baskets, 3 template sizes, basket history
 - [ ] **Phase 5: Prediction Engine** - Frequency analysis, shelf life override, confidence scoring, /api/predictions/*
 - [ ] **Phase 6: Price Comparison** - Mock prices for 3 chains, compare endpoints, v2-extensible architecture
 - [ ] **Phase 7: Frontend Shell** - React+Vite+TS+Tailwind, RTL config, routing, auth screens
@@ -94,12 +94,12 @@ Plans:
   4. Template baskets (couple/small family/large family) are returned by a dedicated endpoint with pre-filled items
   5. A basket can be updated (add/remove/change quantity) before being saved; saved baskets are immutable
   6. Deleting a basket removes it from history; household history reflects the change immediately
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 04-01: Basket model, basket CRUD endpoints (POST, GET list, GET detail, DELETE)
-- [ ] 04-02: Template basket definitions (3 sizes) + GET /api/baskets/templates endpoint
-- [ ] 04-03: Basket edit flow — draft basket vs. saved basket distinction
+- [x] 04-01-PLAN.md — Basket model + CRUD endpoints (POST, GET list, GET detail, DELETE) + Basket.ensure_indexes()
+- [x] 04-02-PLAN.md — Template basket seed data (3 sizes) + GET /api/baskets/templates endpoint
+- [x] 04-03-PLAN.md — Draft basket lifecycle: update_item, remove_item, save_draft + 3 edit routes
 
 ---
 
@@ -228,7 +228,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 1. Foundation | 3/3 | Complete | 2026-04-24 |
 | 2. Authentication | 3/3 | Complete | 2026-04-24 |
 | 3. Product Catalog | 3/3 | Complete | 2026-04-24 |
-| 4. Basket Management | 0/3 | Not started | - |
+| 4. Basket Management | 3/3 | Complete | 2026-04-24 |
 | 5. Prediction Engine | 0/3 | Not started | - |
 | 6. Price Comparison | 0/3 | Not started | - |
 | 7. Frontend Shell | 0/3 | Not started | - |
@@ -238,4 +238,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 ---
 *Roadmap created: 2026-04-24*
-*Last updated: 2026-04-24 — Phase 3 complete (9/30 plans total, 9 executed)*
+*Last updated: 2026-04-24 — Phase 4 complete (12/30 plans total, 12 executed)*

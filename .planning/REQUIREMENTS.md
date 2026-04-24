@@ -115,12 +115,12 @@ Requirements with dual-phase assignments are delivered in the backend phase and 
 | PROD-02 | Phase 3 — Product Catalog | Phase 8 — Frontend Basket UI | Complete |
 | PROD-03 | Phase 3 — Product Catalog | Phase 8 — Frontend Basket UI | Complete |
 | PROD-04 | Phase 3 — Product Catalog | Phase 5 — Prediction Engine | Complete |
-| BSKT-01 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
-| BSKT-02 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
-| BSKT-03 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
-| BSKT-04 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
-| BSKT-05 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
-| BSKT-06 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
+| BSKT-01 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Complete |
+| BSKT-02 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Complete |
+| BSKT-03 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Complete |
+| BSKT-04 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Complete |
+| BSKT-05 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Complete |
+| BSKT-06 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Complete |
 | PRED-01 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
 | PRED-02 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
 | PRED-03 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
