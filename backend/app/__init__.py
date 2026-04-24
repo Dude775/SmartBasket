@@ -7,6 +7,7 @@ from .models.user import User
 from .models.household import Household
 from .models.product import Product
 from .models.basket import Basket
+from .models.prediction import Prediction
 
 
 def create_app():
@@ -29,6 +30,7 @@ def create_app():
             Household.ensure_indexes()
             Product.ensure_indexes()
             Basket.ensure_indexes()
+            Prediction.ensure_indexes()
             seeded = Product.seed()
             if seeded:
                 app.logger.info(f"Seeded {seeded} products into catalog")
