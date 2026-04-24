@@ -9,12 +9,12 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 
 ## Current Position
 
-Phase: 4 of 10 (Basket Management) — COMPLETE
-Plan: 3 of 3 in phase (all done: 04-01, 04-02, 04-03)
-Status: Phase complete — ready for Phase 5
-Last activity: 2026-04-24 — Completed 04-03-PLAN.md (draft lifecycle pre-implemented in 04-01)
+Phase: 5 of 10 (Prediction Engine) — In progress
+Plan: 1 of 3 in phase (done: 05-01)
+Status: In progress — Phase 5 started
+Last activity: 2026-04-24 — Completed 05-01-PLAN.md (frequency analysis foundation)
 
-Progress: [████░░░░░░] 40% (12/30 plans)
+Progress: [████░░░░░░] 43% (13/30 plans)
 
 ## Performance Metrics
 
@@ -31,6 +31,7 @@ Progress: [████░░░░░░] 40% (12/30 plans)
 | 02-authentication | 3/3 COMPLETE | ~12 min | ~4 min |
 | 03-product-catalog | 3/3 COMPLETE | ~15 min | ~5 min |
 | 04-basket-management | 3/3 COMPLETE | ~11 min | ~3.7 min |
+| 05-prediction-engine | 1/3 in progress | ~2 min | ~2 min |
 
 **Recent Trend:**
 - Last 3 plans: 02-02 (~5 min), 02-03 (~4 min), 03-01 (~8 min)
@@ -71,6 +72,9 @@ Recent decisions affecting current work:
 - Templates: Items use product_name (not product_id) — portable across DB instances; frontend resolves via /api/products?q=
 - Templates: GET /api/baskets/templates requires no auth — static global data, not household-specific
 - Templates: /baskets/templates route registered before /baskets/<basket_id> — Flask route order is significant
+- Prediction: avg_interval_days returns None (not 0) for single-appearance products — prevents false zero signal
+- Prediction: appearances list dropped from compute_frequency() output — downstream consumers need scalar only
+- Infra: Python environment is 3.7.4 — use from __future__ import annotations + typing.List/Dict for type hints
 
 ### Pending Todos
 
@@ -82,6 +86,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 04-03-PLAN.md (Phase 4 complete)
-Stopped at: Phase 4 complete — all 3 plans done
-Resume file: None — continue with Phase 5 (Prediction Engine)
+Last session: 2026-04-24 — Completed 05-01-PLAN.md (frequency analysis)
+Stopped at: Phase 5 Plan 1 complete — continue with 05-02
+Resume file: None — continue with 05-02 (confidence scorer)
