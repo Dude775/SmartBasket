@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 ## Current Position
 
 Phase: 4 of 10 (Basket Management) — In progress
-Plan: 1 of 3 in phase (done: 04-01)
-Status: In progress — 04-01 complete, continue with 04-02 (template sizes)
-Last activity: 2026-04-24 — Completed 04-01-PLAN.md (Basket model + CRUD endpoints)
+Plan: 2 of 3 in phase (done: 04-01, 04-02)
+Status: In progress — 04-02 complete, continue with 04-03 (basket history)
+Last activity: 2026-04-24 — Completed 04-02-PLAN.md (Template baskets seed + GET /api/baskets/templates)
 
-Progress: [████░░░░░░] 33% (10/30 plans)
+Progress: [████░░░░░░] 37% (11/30 plans)
 
 ## Performance Metrics
 
@@ -30,7 +30,7 @@ Progress: [████░░░░░░] 33% (10/30 plans)
 | 01-foundation | 3/3 COMPLETE | 14 min | 4.7 min |
 | 02-authentication | 3/3 COMPLETE | ~12 min | ~4 min |
 | 03-product-catalog | 3/3 COMPLETE | ~15 min | ~5 min |
-| 04-basket-management | 1/3 in progress | ~8 min | ~8 min |
+| 04-basket-management | 2/3 in progress | ~11 min | ~5.5 min |
 
 **Recent Trend:**
 - Last 3 plans: 02-02 (~5 min), 02-03 (~4 min), 03-01 (~8 min)
@@ -68,6 +68,9 @@ Recent decisions affecting current work:
 - Basket: Two-status model draft (mutable) -> saved (immutable), enforced at model layer with ValueError
 - Basket: update_item() upserts — updates quantity if product_id found, appends new item if not
 - Basket: Household ownership checked at API layer via g.current_user["household_id"]
+- Templates: Items use product_name (not product_id) — portable across DB instances; frontend resolves via /api/products?q=
+- Templates: GET /api/baskets/templates requires no auth — static global data, not household-specific
+- Templates: /baskets/templates route registered before /baskets/<basket_id> — Flask route order is significant
 
 ### Pending Todos
 
@@ -79,6 +82,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 04-01-PLAN.md (Basket model + CRUD endpoints)
-Stopped at: Phase 4, plan 04-01 complete — continue with 04-02 (template sizes)
-Resume file: None — continue with 04-02-PLAN.md
+Last session: 2026-04-24 — Completed 04-02-PLAN.md (Template baskets seed + GET /api/baskets/templates)
+Stopped at: Phase 4, plan 04-02 complete — continue with 04-03 (basket history)
+Resume file: None — continue with 04-03-PLAN.md
