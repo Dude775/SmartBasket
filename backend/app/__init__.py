@@ -4,6 +4,7 @@ from .extensions import mongo
 from .api import api_bp
 from .errors import register_error_handlers
 from .models.user import User
+from .models.household import Household
 
 
 def create_app():
@@ -23,6 +24,7 @@ def create_app():
             app.logger.info("MongoDB connected successfully")
             # Ensure DB indexes on startup
             User.ensure_indexes()
+            Household.ensure_indexes()
         except Exception as e:
             app.logger.error(f"MongoDB connection failed: {e}")
             # Do NOT raise here — let Flask start; health endpoint will reflect status
