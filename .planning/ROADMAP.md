@@ -37,12 +37,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Backend connects to MongoDB on startup; failed connection returns a clear error log, not a silent crash
   4. All config values (Mongo URI, JWT secret, ports) are read from `.env`; `.env.example` contains only placeholders
   5. All API errors return the unified JSON format `{"error": "...", "code": "..."}` — no raw stack traces exposed
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: Docker Compose + service definitions (backend, frontend stub, mongo)
-- [ ] 01-02: Flask app factory, Blueprint skeleton, PyMongo connection, /api/health endpoint
-- [ ] 01-03: Unified JSON error handler, .env loading, .env.example
+- [ ] 01-01-PLAN.md — Docker Compose + service definitions (backend, frontend stub, mongo)
+- [ ] 01-02-PLAN.md — Flask app factory, Blueprint skeleton, PyMongo connection, /api/health endpoint
+- [ ] 01-03-PLAN.md — Unified JSON error handler, .env loading, .env.example
 
 ---
 
@@ -225,7 +225,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/3 | Not started | - |
+| 1. Foundation | 0/3 | Planned | - |
 | 2. Authentication | 0/3 | Not started | - |
 | 3. Product Catalog | 0/3 | Not started | - |
 | 4. Basket Management | 0/3 | Not started | - |
@@ -238,4 +238,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 ---
 *Roadmap created: 2026-04-24*
-*Last updated: 2026-04-24 after initial roadmap creation*
+*Last updated: 2026-04-24 — Phase 1 planned (3 plans, 3 waves)*
