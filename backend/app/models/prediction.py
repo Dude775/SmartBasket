@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 from ..extensions import mongo
 
@@ -103,6 +103,89 @@ class Prediction:
         """
         history = Prediction.get_purchase_history(household_id)
         return Prediction.compute_frequency(history)
+
+    @staticmethod
+    def score_confidence(appearance_count: int, avg_interval_days, reason: str) -> str:
+        """
+        Assign confidence level to a predicted item.
+
+        - "high"   — appearance_count >= 5 AND avg_interval_days is not None
+        - "medium" — appearance_count >= 3 AND avg_interval_days is not None
+        - "low"    — anything else (1-2 appearances, or avg_interval_days is None)
+        """
+        if avg_interval_days is None:
+            return "low"
+        if appearance_count >= 5:
+            return "high"
+        if appearance_count >= 3:
+            return "medium"
+        return "low"
+
+    @staticmethod
+    def predict(household_id: str) -> List[Dict]:
+        """
+        Determine which products to include in the predicted basket.
+
+        Rules:
+        - Frequency rule: include if days_since_last >= avg_interval_days
+        - Shelf life override: include if last_purchased + avg_shelf_life_days <= today + 7 days
+
+        Returns [] if the household has fewer than 3 saved baskets.
+        """
+        from .product import Product
+
+        # Step 1 — Minimum basket check (saved baskets only)
+        saved_count = mongo.db["baskets"].count_documents(
+            {"household_id": household_id, "status": "saved"}
+        )
+        if saved_count < 3:
+            return []
+
+        # Step 2 — Get frequency data
+        frequency_data = Prediction.analyze(household_id)
+
+        # Step 3 — Today's date (UTC, timezone-aware)
+        today = datetime.now(timezone.utc)
+
+        results = []
+        for entry in frequency_data:
+            included = False
+            reason = None
+
+            # Rule A — Frequency rule
+            if entry["avg_interval_days"] is not None:
+                days_since_last = (today - entry["last_purchased"]).days
+                if days_since_last >= entry["avg_interval_days"]:
+                    included = True
+                    reason = "frequency"
+
+            # Rule B — Shelf life override (independent of Rule A)
+            product = Product.find_by_id(entry["product_id"])
+            if product is not None and product.get("avg_shelf_life_days"):
+                shelf_life = product["avg_shelf_life_days"]
+                expiry_predicted = entry["last_purchased"] + timedelta(days=shelf_life)
+                lookahead = today + timedelta(days=7)
+                if expiry_predicted <= lookahead:
+                    if not included:
+                        included = True
+                        reason = "shelf_life"
+                    # If already included by Rule A, keep reason = "frequency"
+
+            if included:
+                results.append(
+                    {
+                        "product_id": entry["product_id"],
+                        "confidence": Prediction.score_confidence(
+                            entry["appearance_count"], entry["avg_interval_days"], reason
+                        ),
+                        "reason": reason,
+                        "avg_interval_days": entry["avg_interval_days"],
+                        "last_purchased": entry["last_purchased"].isoformat(),
+                        "appearance_count": entry["appearance_count"],
+                    }
+                )
+
+        return results
 
     @staticmethod
     def ensure_indexes() -> None:

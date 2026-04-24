@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import bcrypt
 from bson import ObjectId
 from datetime import datetime, timezone
