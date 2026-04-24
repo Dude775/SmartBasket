@@ -7,11 +7,11 @@
 
 ### Authentication & Households
 
-- [ ] **AUTH-01**: User can register with email and password
-- [ ] **AUTH-02**: User can log in and receive a JWT token
-- [ ] **AUTH-03**: User session persists via JWT (no re-login on refresh)
-- [ ] **AUTH-04**: Multiple family members can share one household account
-- [ ] **AUTH-05**: All household members have equal access (no roles/permissions)
+- [x] **AUTH-01**: User can register with email and password
+- [x] **AUTH-02**: User can log in and receive a JWT token
+- [x] **AUTH-03**: User session persists via JWT (no re-login on refresh)
+- [x] **AUTH-04**: Multiple family members can share one household account
+- [x] **AUTH-05**: All household members have equal access (no roles/permissions)
 
 ### Product Catalog
 
@@ -106,11 +106,11 @@ Requirements with dual-phase assignments are delivered in the backend phase and 
 | INFRA-01 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Complete |
 | INFRA-02 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Complete |
 | INFRA-03 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Complete |
-| AUTH-01 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
-| AUTH-02 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
-| AUTH-03 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
-| AUTH-04 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
-| AUTH-05 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
+| AUTH-01 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Complete |
+| AUTH-02 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Complete |
+| AUTH-03 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Complete |
+| AUTH-04 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Complete |
+| AUTH-05 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Complete |
 | PROD-01 | Phase 3 — Product Catalog | Phase 8 — Frontend Basket UI | Pending |
 | PROD-02 | Phase 3 — Product Catalog | Phase 8 — Frontend Basket UI | Pending |
 | PROD-03 | Phase 3 — Product Catalog | Phase 8 — Frontend Basket UI | Pending |
@@ -143,4 +143,4 @@ Requirements with dual-phase assignments are delivered in the backend phase and 
 
 ---
 *Requirements defined: 2026-04-24*
-*Last updated: 2026-04-24 after roadmap creation — traceability updated with backend+frontend phase columns*
+*Last updated: 2026-04-24 — Phase 2 complete, AUTH-01 through AUTH-05 marked Complete*

@@ -13,7 +13,7 @@ SmartBasket is built in 10 phases that progress from infrastructure to a working
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Docker Compose, Flask skeleton, MongoDB connection, health endpoint
-- [ ] **Phase 2: Authentication** - Register/login endpoints, JWT, household model, bcrypt
+- [x] **Phase 2: Authentication** - Register/login endpoints, JWT, household model, bcrypt
 - [ ] **Phase 3: Product Catalog** - Product model, ~200 Hebrew seed data, search endpoint
 - [ ] **Phase 4: Basket Management** - CRUD baskets, 3 template sizes, basket history
 - [ ] **Phase 5: Prediction Engine** - Frequency analysis, shelf life override, confidence scoring, /api/predictions/*
@@ -56,12 +56,12 @@ Plans:
   3. A protected endpoint returns HTTP 401 without a token and the correct payload with a valid token
   4. Two users can share a household_id; both can access household data
   5. Passwords stored as bcrypt hashes — plaintext never appears in the database
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: User model, Household model, bcrypt password hashing
-- [ ] 02-02: Register + login endpoints, PyJWT token generation/validation
-- [ ] 02-03: JWT middleware/decorator for protected routes, household join flow
+- [ ] 02-01-PLAN.md � User model, Household model, bcrypt password hashing
+- [ ] 02-02-PLAN.md � Register + login endpoints, PyJWT token generation/validation
+- [ ] 02-03-PLAN.md � JWT @require_auth decorator, /api/auth/me, household join flow
 
 ---
 
@@ -226,7 +226,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-04-24 |
-| 2. Authentication | 0/3 | Not started | - |
+| 2. Authentication | 3/3 | Complete | 2026-04-24 |
 | 3. Product Catalog | 0/3 | Not started | - |
 | 4. Basket Management | 0/3 | Not started | - |
 | 5. Prediction Engine | 0/3 | Not started | - |
@@ -238,4 +238,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 ---
 *Roadmap created: 2026-04-24*
-*Last updated: 2026-04-24 — Phase 1 complete (3/3 plans executed)*
+*Last updated: 2026-04-24 — Phase 2 complete (6/30 plans executed)*
