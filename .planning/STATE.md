@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-04-24)
 
 **Core value:** Time saving — smart auto-generated weekly grocery list for Israeli families
-**Current focus:** Phase 5 — Prediction Engine COMPLETE → ready for Phase 6
+**Current focus:** Phase 6 — Price Comparison (2/3 plans done)
 
 ## Current Position
 
 Phase: 6 of 10 (Price Comparison) — In progress
-Plan: 1 of 3 in current phase (done: 06-01)
+Plan: 2 of 3 in current phase (done: 06-01, 06-02)
 Status: In progress
-Last activity: 2026-04-24 — Completed 06-01-PLAN.md (Price model and seed data)
+Last activity: 2026-04-24 — Completed 06-02-PLAN.md (Price comparison API endpoints)
 
-Progress: [█████░░░░░] 53% (16/30 plans)
+Progress: [██████░░░░] 57% (17/30 plans)
 
 ## Performance Metrics
 
@@ -83,6 +83,9 @@ Recent decisions affecting current work:
 - Price: prices_seed.py covers all 269 products (not 200 as planned — products grew in phases 01-05)
 - Price: seed() resolves product names to ObjectIds at runtime — portable across DB instances
 - Price: compound unique index (product_id, chain) enforces one price per product per chain
+- Price API: /prices/compare requires auth (basket is household-private); /prices/product/:id no auth (global data)
+- Price API: tie on chain total → both chains marked cheapest: true (intentional — true tie = either is valid)
+- Price API: _build_compare_response() pure function separates computation from HTTP layer
 
 ### Pending Todos
 
@@ -94,6 +97,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 06-01-PLAN.md (Price model and seed data)
-Stopped at: Phase 6 plan 1 complete — continue with 06-02
-Resume file: None — continue with 06-02-PLAN.md
+Last session: 2026-04-24 — Completed 06-02-PLAN.md (Price comparison API endpoints)
+Stopped at: Phase 6 plan 2 complete — continue with 06-03
+Resume file: None — continue with 06-03-PLAN.md

@@ -133,12 +133,12 @@ Plans:
   3. `GET /api/prices/product/:id` returns the price of a single product at each of the 3 chains
   4. The Price model schema supports `chain`, `branch_id`, `price`, `promo_price`, `updated_at` — ready for 49 chains without schema changes
   5. Cheapest chain determination is correct: the chain with the lowest total for the full basket is marked `cheapest: true`
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 06-01: Price model (PyMongo), mock price seeder for 3 chains
-- [ ] 06-02: GET /api/prices/compare (basket-level) + GET /api/prices/product/:id endpoints
-- [ ] 06-03: Cheapest chain calculation logic + v2-extensibility design notes in code comments
+- [ ] 06-01-PLAN.md — Price model (PyMongo), mock price seeder for 3 chains (600 documents)
+- [ ] 06-02-PLAN.md — GET /api/prices/compare (basket-level, auth) + GET /api/prices/product/:id (no auth)
+- [ ] 06-03-PLAN.md — Cheapest chain hardening, edge case guards, v2 extensibility comments, end-to-end verification
 
 ---
 
@@ -230,7 +230,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 3. Product Catalog | 3/3 | Complete | 2026-04-24 |
 | 4. Basket Management | 3/3 | Complete | 2026-04-24 |
 | 5. Prediction Engine | 3/3 | Complete | 2026-04-24 |
-| 6. Price Comparison | 0/3 | Not started | - |
+| 6. Price Comparison | 2/3 | In progress | - |
 | 7. Frontend Shell | 0/3 | Not started | - |
 | 8. Frontend Basket UI | 0/3 | Not started | - |
 | 9. Frontend Dashboard | 0/3 | Not started | - |
@@ -238,4 +238,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 ---
 *Roadmap created: 2026-04-24*
-*Last updated: 2026-04-24 — Phase 5 complete (15/30 plans total)*
+*Last updated: 2026-04-24 — Phase 6 planned (3 plans, waves 1-2-3)*
