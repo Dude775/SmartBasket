@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-04-24)
 
 **Core value:** Time saving — smart auto-generated weekly grocery list for Israeli families
-**Current focus:** Phase 3 — Product catalog data layer + Blueprint + seeder
+**Current focus:** Phase 4 — Basket Management (CRUD, templates, history)
 
 ## Current Position
 
-Phase: 3 of 10 (Product Catalog) — COMPLETE
-Plan: 3 of 3 in phase (all done: 03-01, 03-02, 03-03)
-Status: Phase complete — ready for Phase 4
-Last activity: 2026-04-24 — Completed 03-03-PLAN.md (Seeder integration in create_app)
+Phase: 4 of 10 (Basket Management) — In progress
+Plan: 1 of 3 in phase (done: 04-01)
+Status: In progress — 04-01 complete, continue with 04-02 (template sizes)
+Last activity: 2026-04-24 — Completed 04-01-PLAN.md (Basket model + CRUD endpoints)
 
-Progress: [████░░░░░░] 30% (9/30 plans)
+Progress: [████░░░░░░] 33% (10/30 plans)
 
 ## Performance Metrics
 
@@ -30,6 +30,7 @@ Progress: [████░░░░░░] 30% (9/30 plans)
 | 01-foundation | 3/3 COMPLETE | 14 min | 4.7 min |
 | 02-authentication | 3/3 COMPLETE | ~12 min | ~4 min |
 | 03-product-catalog | 3/3 COMPLETE | ~15 min | ~5 min |
+| 04-basket-management | 1/3 in progress | ~8 min | ~8 min |
 
 **Recent Trend:**
 - Last 3 plans: 02-02 (~5 min), 02-03 (~4 min), 03-01 (~8 min)
@@ -64,6 +65,9 @@ Recent decisions affecting current work:
 - Catalog: Product.seed() returns int (count inserted) — caller can log startup info
 - Catalog: ensure_indexes() creates name + category indexes — called once on app startup
 - Catalog: Seeder wired inside existing MongoDB try block in create_app() — MongoDB failure still does not crash Flask
+- Basket: Two-status model draft (mutable) -> saved (immutable), enforced at model layer with ValueError
+- Basket: update_item() upserts — updates quantity if product_id found, appends new item if not
+- Basket: Household ownership checked at API layer via g.current_user["household_id"]
 
 ### Pending Todos
 
@@ -75,6 +79,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 03-03-PLAN.md (Phase 3 complete)
-Stopped at: Phase 3 complete — all 3 plans done
-Resume file: None — continue with Phase 4 (Basket Management)
+Last session: 2026-04-24 — Completed 04-01-PLAN.md (Basket model + CRUD endpoints)
+Stopped at: Phase 4, plan 04-01 complete — continue with 04-02 (template sizes)
+Resume file: None — continue with 04-02-PLAN.md
