@@ -3,6 +3,7 @@ from flask import Flask
 from .extensions import mongo
 from .api import api_bp
 from .errors import register_error_handlers
+from .models.user import User
 
 
 def create_app():
@@ -15,11 +16,13 @@ def create_app():
     # Initialize extensions
     mongo.init_app(app)
 
-    # Verify MongoDB connection on startup
+    # Verify MongoDB connection on startup and create indexes
     with app.app_context():
         try:
             mongo.cx.admin.command("ping")
             app.logger.info("MongoDB connected successfully")
+            # Ensure DB indexes on startup
+            User.ensure_indexes()
         except Exception as e:
             app.logger.error(f"MongoDB connection failed: {e}")
             # Do NOT raise here — let Flask start; health endpoint will reflect status
