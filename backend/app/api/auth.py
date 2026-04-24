@@ -1,8 +1,9 @@
-from flask import request, jsonify
+from flask import request, jsonify, g
 from . import api_bp
 from ..models.user import User
 from ..models.household import Household
 from ..auth.tokens import generate_token
+from ..auth.decorators import require_auth
 
 
 @api_bp.route("/auth/register", methods=["POST"])
@@ -75,4 +76,52 @@ def login():
             "email": user["email"],
             "household_id": user.get("household_id"),
         }
+    }), 200
+
+
+@api_bp.route("/auth/me", methods=["GET"])
+@require_auth
+def me():
+    """
+    Return the authenticated user's profile.
+    Requires: Authorization: Bearer <token>
+    Returns 200 with user data. Returns 401 if token missing/invalid (handled by @require_auth).
+    """
+    user = g.current_user
+    return jsonify({
+        "id": user["_id"],
+        "email": user["email"],
+        "household_id": user.get("household_id"),
+        "family_size": user.get("family_size", 1),
+        "preferred_chain": user.get("preferred_chain"),
+    }), 200
+
+
+@api_bp.route("/auth/join", methods=["POST"])
+@require_auth
+def join_household():
+    """
+    Join an existing household using its invite code.
+    Requires: Authorization: Bearer <token>
+    Request JSON: household_code (str, required)
+    Returns 200 on success. Returns 400 if code missing. Returns 404 if no household found.
+    """
+    user = g.current_user
+    data = request.get_json(silent=True) or {}
+    household_code = data.get("household_code", "").strip()
+
+    if not household_code:
+        return jsonify({"error": "household_code is required", "code": "BAD_REQUEST"}), 400
+
+    household = Household.find_by_code(household_code)
+    if household is None:
+        return jsonify({"error": "Household not found", "code": "NOT_FOUND"}), 404
+
+    Household.add_member(household["_id"], user["_id"])
+    User.set_household(user["_id"], household["_id"])
+
+    return jsonify({
+        "message": "Joined household successfully",
+        "household_id": household["_id"],
+        "household_code": household["household_code"],
     }), 200
