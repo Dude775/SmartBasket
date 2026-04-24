@@ -5,6 +5,7 @@ from .api import api_bp
 from .errors import register_error_handlers
 from .models.user import User
 from .models.household import Household
+from .models.product import Product
 
 
 def create_app():
@@ -25,6 +26,12 @@ def create_app():
             # Ensure DB indexes on startup
             User.ensure_indexes()
             Household.ensure_indexes()
+            Product.ensure_indexes()
+            seeded = Product.seed()
+            if seeded:
+                app.logger.info(f"Seeded {seeded} products into catalog")
+            else:
+                app.logger.info("Products already seeded, skipping")
         except Exception as e:
             app.logger.error(f"MongoDB connection failed: {e}")
             # Do NOT raise here — let Flask start; health endpoint will reflect status
