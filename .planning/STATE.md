@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 ## Current Position
 
 Phase: 2 of 10 (Authentication) — In progress
-Plan: 1 of 3 in phase (02-01 done)
-Status: In progress — 02-02 (auth endpoints) is next
-Last activity: 2026-04-24 — Completed 02-01-PLAN.md (User + Household Models)
+Plan: 2 of 3 in phase (02-01, 02-02 done)
+Status: In progress — 02-03 (JWT middleware / require_auth) is next
+Last activity: 2026-04-24 — Completed 02-02-PLAN.md (Register + Login + JWT endpoints)
 
-Progress: [█░░░░░░░░░] 13% (4/30 plans)
+Progress: [█░░░░░░░░░] 17% (5/30 plans)
 
 ## Performance Metrics
 
@@ -28,7 +28,7 @@ Progress: [█░░░░░░░░░] 13% (4/30 plans)
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3/3 COMPLETE | 14 min | 4.7 min |
-| 02-authentication | 1/3 | 4 min | 4 min |
+| 02-authentication | 2/3 | 5 min | 2.5 min |
 
 **Recent Trend:**
 - Last 5 plans: 01-01 (5 min), 01-02 (8 min), 01-03 (1 min)
@@ -60,7 +60,7 @@ Recent decisions affecting current work:
 ### Pending Todos
 
 - Confirm docker-compose up works and /api/health returns 200 (Docker unavailable during execution)
-- 02-02 auth endpoints will import User and Household from backend/app/models/
+- 02-03 JWT middleware will import decode_token from backend/app/auth/tokens.py
 
 ### Blockers/Concerns
 
@@ -68,6 +68,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 02-01-PLAN.md
-Stopped at: Completed 02-01 — User + Household Models
-Resume file: None — continue with 02-02 (auth endpoints)
+Last session: 2026-04-24 — Completed 02-02-PLAN.md
+Stopped at: Completed 02-02 — Register + Login + JWT endpoints
+Resume file: None — continue with 02-03 (JWT middleware / require_auth decorator)
