@@ -98,40 +98,43 @@
 
 ## Traceability
 
-| Requirement | Phase | Status |
-|-------------|-------|--------|
-| AUTH-01 | Phase 2 | Pending |
-| AUTH-02 | Phase 2 | Pending |
-| AUTH-03 | Phase 2 | Pending |
-| AUTH-04 | Phase 2 | Pending |
-| AUTH-05 | Phase 2 | Pending |
-| PROD-01 | Phase 3 | Pending |
-| PROD-02 | Phase 3 | Pending |
-| PROD-03 | Phase 3 | Pending |
-| PROD-04 | Phase 3 | Pending |
-| BSKT-01 | Phase 4 | Pending |
-| BSKT-02 | Phase 4 | Pending |
-| BSKT-03 | Phase 4 | Pending |
-| BSKT-04 | Phase 4 | Pending |
-| BSKT-05 | Phase 4 | Pending |
-| BSKT-06 | Phase 4 | Pending |
-| PRED-01 | Phase 5 | Pending |
-| PRED-02 | Phase 5 | Pending |
-| PRED-03 | Phase 5 | Pending |
-| PRED-04 | Phase 5 | Pending |
-| PRED-05 | Phase 5 | Pending |
-| PRED-06 | Phase 5 | Pending |
-| PRICE-01 | Phase 6 | Pending |
-| PRICE-02 | Phase 6 | Pending |
-| PRICE-03 | Phase 6 | Pending |
-| PRICE-04 | Phase 6 | Pending |
-| PRICE-05 | Phase 6 | Pending |
-| DASH-01 | Phase 9 | Pending |
-| DASH-02 | Phase 9 | Pending |
-| DASH-03 | Phase 9 | Pending |
-| INFRA-01 | Phase 1 | Pending |
-| INFRA-02 | Phase 1 | Pending |
-| INFRA-03 | Phase 1 | Pending |
+Note: Backend phases (1-6) implement the API layer. Frontend phases (7-9) implement the UI that consumes it.
+Requirements with dual-phase assignments are delivered in the backend phase and surfaced in the frontend phase.
+
+| Requirement | Backend Phase | Frontend Phase | Status |
+|-------------|---------------|----------------|--------|
+| INFRA-01 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Pending |
+| INFRA-02 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Pending |
+| INFRA-03 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Pending |
+| AUTH-01 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
+| AUTH-02 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
+| AUTH-03 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
+| AUTH-04 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
+| AUTH-05 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
+| PROD-01 | Phase 3 — Product Catalog | Phase 8 — Frontend Basket UI | Pending |
+| PROD-02 | Phase 3 — Product Catalog | Phase 8 — Frontend Basket UI | Pending |
+| PROD-03 | Phase 3 — Product Catalog | Phase 8 — Frontend Basket UI | Pending |
+| PROD-04 | Phase 3 — Product Catalog | Phase 5 — Prediction Engine | Pending |
+| BSKT-01 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
+| BSKT-02 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
+| BSKT-03 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
+| BSKT-04 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
+| BSKT-05 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
+| BSKT-06 | Phase 4 — Basket Management | Phase 8 — Frontend Basket UI | Pending |
+| PRED-01 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
+| PRED-02 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
+| PRED-03 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
+| PRED-04 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
+| PRED-05 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
+| PRED-06 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Pending |
+| PRICE-01 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
+| PRICE-02 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
+| PRICE-03 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
+| PRICE-04 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
+| PRICE-05 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
+| DASH-01 | Phase 5 + Phase 6 (API) | Phase 9 — Frontend Dashboard | Pending |
+| DASH-02 | Phase 6 — Price Comparison (API) | Phase 9 — Frontend Dashboard | Pending |
+| DASH-03 | Phase 4 + Phase 6 (API) | Phase 9 — Frontend Dashboard | Pending |
 
 **Coverage:**
 - v1 requirements: 28 total
@@ -140,4 +143,4 @@
 
 ---
 *Requirements defined: 2026-04-24*
-*Last updated: 2026-04-24 after initial definition*
+*Last updated: 2026-04-24 after roadmap creation — traceability updated with backend+frontend phase columns*
