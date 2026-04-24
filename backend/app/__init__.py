@@ -6,6 +6,7 @@ from .errors import register_error_handlers
 from .models.user import User
 from .models.household import Household
 from .models.product import Product
+from .models.basket import Basket
 
 
 def create_app():
@@ -27,6 +28,7 @@ def create_app():
             User.ensure_indexes()
             Household.ensure_indexes()
             Product.ensure_indexes()
+            Basket.ensure_indexes()
             seeded = Product.seed()
             if seeded:
                 app.logger.info(f"Seeded {seeded} products into catalog")
