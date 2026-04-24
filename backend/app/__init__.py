@@ -8,6 +8,7 @@ from .models.household import Household
 from .models.product import Product
 from .models.basket import Basket
 from .models.prediction import Prediction
+from .models.price import Price
 
 
 def create_app():
@@ -36,6 +37,12 @@ def create_app():
                 app.logger.info(f"Seeded {seeded} products into catalog")
             else:
                 app.logger.info("Products already seeded, skipping")
+            Price.ensure_indexes()
+            seeded = Price.seed()
+            if seeded:
+                app.logger.info(f"Seeded {seeded} prices into prices collection")
+            else:
+                app.logger.info("Prices already seeded, skipping")
         except Exception as e:
             app.logger.error(f"MongoDB connection failed: {e}")
             # Do NOT raise here — let Flask start; health endpoint will reflect status
