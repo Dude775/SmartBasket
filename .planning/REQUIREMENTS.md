@@ -54,9 +54,9 @@
 
 ### Infrastructure
 
-- [ ] **INFRA-01**: All 3 services run via single `docker-compose up`
-- [ ] **INFRA-02**: All config via environment variables (.env); .env.example has placeholders only
-- [ ] **INFRA-03**: Backend returns unified JSON error format across all endpoints
+- [x] **INFRA-01**: All 3 services run via single `docker-compose up`
+- [x] **INFRA-02**: All config via environment variables (.env); .env.example has placeholders only
+- [x] **INFRA-03**: Backend returns unified JSON error format across all endpoints
 
 ## v2 Requirements
 
@@ -103,9 +103,9 @@ Requirements with dual-phase assignments are delivered in the backend phase and 
 
 | Requirement | Backend Phase | Frontend Phase | Status |
 |-------------|---------------|----------------|--------|
-| INFRA-01 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Pending |
-| INFRA-02 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Pending |
-| INFRA-03 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Pending |
+| INFRA-01 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Complete |
+| INFRA-02 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Complete |
+| INFRA-03 | Phase 1 — Foundation | Phase 10 — Integration & Polish (verification) | Complete |
 | AUTH-01 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
 | AUTH-02 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |
 | AUTH-03 | Phase 2 — Authentication | Phase 7 — Frontend Shell | Pending |

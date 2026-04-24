@@ -12,7 +12,7 @@ SmartBasket is built in 10 phases that progress from infrastructure to a working
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Docker Compose, Flask skeleton, MongoDB connection, health endpoint
+- [x] **Phase 1: Foundation** - Docker Compose, Flask skeleton, MongoDB connection, health endpoint
 - [ ] **Phase 2: Authentication** - Register/login endpoints, JWT, household model, bcrypt
 - [ ] **Phase 3: Product Catalog** - Product model, ~200 Hebrew seed data, search endpoint
 - [ ] **Phase 4: Basket Management** - CRUD baskets, 3 template sizes, basket history
@@ -40,9 +40,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Docker Compose + service definitions (backend, frontend stub, mongo)
-- [ ] 01-02-PLAN.md — Flask app factory, Blueprint skeleton, PyMongo connection, /api/health endpoint
-- [ ] 01-03-PLAN.md — Unified JSON error handler, .env loading, .env.example
+- [x] 01-01-PLAN.md — Docker Compose + service definitions (backend, frontend stub, mongo)
+- [x] 01-02-PLAN.md — Flask app factory, Blueprint skeleton, PyMongo connection, /api/health endpoint
+- [x] 01-03-PLAN.md — Unified JSON error handler, .env loading, .env.example
 
 ---
 
@@ -225,7 +225,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/3 | Planned | - |
+| 1. Foundation | 3/3 | Complete | 2026-04-24 |
 | 2. Authentication | 0/3 | Not started | - |
 | 3. Product Catalog | 0/3 | Not started | - |
 | 4. Basket Management | 0/3 | Not started | - |
@@ -238,4 +238,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 ---
 *Roadmap created: 2026-04-24*
-*Last updated: 2026-04-24 — Phase 1 planned (3 plans, 3 waves)*
+*Last updated: 2026-04-24 — Phase 1 complete (3/3 plans executed)*
