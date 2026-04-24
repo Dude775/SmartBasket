@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-04-24)
 
 **Core value:** Time saving — smart auto-generated weekly grocery list for Israeli families
-**Current focus:** Phase 5 — Prediction Engine (2/3 plans done) → ready for 05-03
+**Current focus:** Phase 5 — Prediction Engine COMPLETE → ready for Phase 6
 
 ## Current Position
 
-Phase: 5 of 10 (Prediction Engine) — In progress
-Plan: 2 of 3 in phase (done: 05-01, 05-02)
-Status: In progress — Phase 5 plan 2 complete
-Last activity: 2026-04-24 — Completed 05-02-PLAN.md (shelf life + confidence scoring)
+Phase: 5 of 10 (Prediction Engine) — COMPLETE
+Plan: 3 of 3 in phase (done: 05-01, 05-02, 05-03)
+Status: Phase 5 complete
+Last activity: 2026-04-24 — Completed 05-03-PLAN.md (prediction API endpoints)
 
-Progress: [████░░░░░░] 47% (14/30 plans)
+Progress: [█████░░░░░] 50% (15/30 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
+- Total plans completed: 15
 - Average duration: ~4 min
-- Total execution time: ~0.4 hours
+- Total execution time: ~0.5 hours
 
 **By Phase:**
 
@@ -31,11 +31,11 @@ Progress: [████░░░░░░] 47% (14/30 plans)
 | 02-authentication | 3/3 COMPLETE | ~12 min | ~4 min |
 | 03-product-catalog | 3/3 COMPLETE | ~15 min | ~5 min |
 | 04-basket-management | 3/3 COMPLETE | ~11 min | ~3.7 min |
-| 05-prediction-engine | 2/3 in progress | ~5 min | ~2.5 min |
+| 05-prediction-engine | 3/3 COMPLETE | ~7 min | ~2.3 min |
 
 **Recent Trend:**
-- Last 3 plans: 02-02 (~5 min), 02-03 (~4 min), 03-01 (~8 min)
-- Trend: Stable, ~5 min per plan
+- Last 3 plans: 05-01 (~2.5 min), 05-02 (~2.5 min), 05-03 (~2 min)
+- Trend: Accelerating — short focused plans executing fast
 
 *Updated after each plan completion*
 
@@ -78,6 +78,8 @@ Recent decisions affecting current work:
 - Prediction: frequency reason takes priority over shelf_life when both rules match same product
 - Prediction: 7-day lookahead window for shelf life override (today + 7 days)
 - Prediction: minimum 3 saved baskets required before predict() returns results
+- Prediction API: insufficient history returns 200 with status='insufficient_history' (not 4xx) — client can show onboarding UI
+- Prediction API: insights text strings built at API layer (not model layer) — model stays data-only
 
 ### Pending Todos
 
@@ -89,6 +91,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 05-02-PLAN.md (shelf life + confidence scoring)
-Stopped at: Phase 5 Plan 2 complete — continue with 05-03
-Resume file: None — continue with 05-03 (prediction API endpoint)
+Last session: 2026-04-24 — Completed 05-03-PLAN.md (prediction API endpoints — Phase 5 COMPLETE)
+Stopped at: Phase 5 complete — continue with Phase 6
+Resume file: None — continue with Phase 6 (next phase in roadmap)
