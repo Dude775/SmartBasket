@@ -5,34 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-04-24)
 
 **Core value:** Time saving — smart auto-generated weekly grocery list for Israeli families
-**Current focus:** Phase 2 — next phase (Phase 1 complete)
+**Current focus:** Phase 3 — Phase 2 complete, ready to start shopping list phase
 
 ## Current Position
 
-Phase: 2 of 10 (Authentication) — In progress
-Plan: 2 of 3 in phase (02-01, 02-02 done)
-Status: In progress — 02-03 (JWT middleware / require_auth) is next
-Last activity: 2026-04-24 — Completed 02-02-PLAN.md (Register + Login + JWT endpoints)
+Phase: 2 of 10 (Authentication) — COMPLETE
+Plan: 3 of 3 in phase (02-01, 02-02, 02-03 all done)
+Status: Phase complete — Phase 3 (shopping list) is next
+Last activity: 2026-04-24 — Completed 02-03-PLAN.md (JWT middleware + /me + /join)
 
-Progress: [█░░░░░░░░░] 17% (5/30 plans)
+Progress: [██░░░░░░░░] 20% (6/30 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 4.7 min
-- Total execution time: ~0.23 hours
+- Total plans completed: 6
+- Average duration: ~4 min
+- Total execution time: ~0.4 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3/3 COMPLETE | 14 min | 4.7 min |
-| 02-authentication | 2/3 | 5 min | 2.5 min |
+| 02-authentication | 3/3 COMPLETE | ~12 min | ~4 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (5 min), 01-02 (8 min), 01-03 (1 min)
-- Trend: Accelerating (simpler tasks as foundation solidifies)
+- Last 3 plans: 02-01 (~3 min), 02-02 (~5 min), 02-03 (~4 min)
+- Trend: Stable, ~4 min per plan
 
 *Updated after each plan completion*
 
@@ -56,11 +56,13 @@ Recent decisions affecting current work:
 - Pattern: All API routes use Blueprint with /api prefix, imported in app/api/__init__.py
 - Pattern: register_error_handlers() called after blueprint registration in create_app()
 - Security: FLASK_DEBUG=1 exposes exception type in dev; production always returns generic 500
+- Auth: @require_auth decorator validates Bearer JWT AND loads user in one step — g.current_user is full dict
+- Auth: 401 errors differentiated: TOKEN_EXPIRED vs UNAUTHORIZED — client can distinguish refresh vs re-login
+- Auth: join_household calls Household.add_member() + User.set_household() to sync both sides of relation
 
 ### Pending Todos
 
 - Confirm docker-compose up works and /api/health returns 200 (Docker unavailable during execution)
-- 02-03 JWT middleware will import decode_token from backend/app/auth/tokens.py
 
 ### Blockers/Concerns
 
@@ -68,6 +70,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 02-02-PLAN.md
-Stopped at: Completed 02-02 — Register + Login + JWT endpoints
-Resume file: None — continue with 02-03 (JWT middleware / require_auth decorator)
+Last session: 2026-04-24 — Completed 02-03-PLAN.md
+Stopped at: Phase 2 complete — all auth plans done
+Resume file: None — continue with Phase 3 (shopping list)
