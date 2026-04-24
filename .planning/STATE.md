@@ -9,12 +9,12 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 
 ## Current Position
 
-Phase: 6 of 10 (Price Comparison) — COMPLETE
-Plan: 3 of 3 in current phase (done: 06-01, 06-02, 06-03)
-Status: Phase complete
-Last activity: 2026-04-24 — Completed 06-03-PLAN.md (v2 comments + end-to-end verification)
+Phase: 7 of 10 (Frontend Shell) — In progress
+Plan: 1 of 3 in current phase (done: 07-01)
+Status: In progress
+Last activity: 2026-04-24 — Completed 07-01-PLAN.md (React+Vite scaffold + RTL config)
 
-Progress: [███████░░░] 60% (18/30 plans)
+Progress: [███████░░░] 63% (19/30 plans)
 
 ## Performance Metrics
 
@@ -52,7 +52,9 @@ Recent decisions affecting current work:
 - Scope: Mock prices in v1 — decouples XML parsing complexity; v2 swaps in real data
 - Scope: MongoDB (not PostgreSQL) — flexible schema for catalog + basket history
 - Scope: Single household model, no roles — family trust model, simplicity
-- Infra: Frontend stub uses Node HTTP server (not static file) — container stays alive, returns 200
+- Infra: Frontend replaced with React+Vite+TypeScript+Tailwind (RTL Hebrew, Vite proxy /api->backend:5000)
+- Infra: Docker hot-reload: ./frontend:/app + anonymous /app/node_modules volume
+- Infra: Frontend stub uses Node HTTP server (not static file) — container stays alive, returns 200 [SUPERSEDED by React+Vite]
 - Infra: ./backend:/app volume mount for hot reload in dev without image rebuild
 - Backend: CMD is `python run.py` (not `flask run`) — avoids FLASK_APP env var dependency
 - Backend: MongoDB failure on startup does NOT crash Flask — /api/health reflects degraded state
@@ -101,6 +103,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 06-03-PLAN.md (Phase 6 complete)
-Stopped at: Phase 6 COMPLETE — ready for Phase 7 (Frontend Shell)
-Resume file: None — run /gsd:plan-phase 7 for next phase
+Last session: 2026-04-24 — Completed 07-01-PLAN.md
+Stopped at: Phase 7, Plan 1 complete — ready for 07-02 (auth pages)
+Resume file: None — run /gsd:execute-phase 7
