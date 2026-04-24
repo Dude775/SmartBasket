@@ -2,6 +2,7 @@ import os
 from flask import Flask
 from .extensions import mongo
 from .api import api_bp
+from .errors import register_error_handlers
 
 
 def create_app():
@@ -25,5 +26,8 @@ def create_app():
 
     # Register blueprints
     app.register_blueprint(api_bp)
+
+    # Register unified JSON error handlers
+    register_error_handlers(app)
 
     return app
