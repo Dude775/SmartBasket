@@ -40,11 +40,11 @@
 
 ### Price Comparison
 
-- [ ] **PRICE-01**: Mock prices loaded for 3 chains: Shufersal, Rami Levy, Osher Ad
-- [ ] **PRICE-02**: Dashboard shows total basket cost per chain side-by-side
-- [ ] **PRICE-03**: Cheapest chain for current basket is highlighted
-- [ ] **PRICE-04**: Per-product price comparison shows cheapest chain per item
-- [ ] **PRICE-05**: Price data architecture supports adding all 49 chains in v2 without schema changes
+- [x] **PRICE-01**: Mock prices loaded for 3 chains: Shufersal, Rami Levy, Osher Ad
+- [x] **PRICE-02**: Dashboard shows total basket cost per chain side-by-side
+- [x] **PRICE-03**: Cheapest chain for current basket is highlighted
+- [x] **PRICE-04**: Per-product price comparison shows cheapest chain per item
+- [x] **PRICE-05**: Price data architecture supports adding all 49 chains in v2 without schema changes
 
 ### Dashboard
 
@@ -127,11 +127,11 @@ Requirements with dual-phase assignments are delivered in the backend phase and 
 | PRED-04 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Complete |
 | PRED-05 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Complete |
 | PRED-06 | Phase 5 — Prediction Engine | Phase 9 — Frontend Dashboard | Complete |
-| PRICE-01 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
-| PRICE-02 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
-| PRICE-03 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
-| PRICE-04 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
-| PRICE-05 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Pending |
+| PRICE-01 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Complete |
+| PRICE-02 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Complete |
+| PRICE-03 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Complete |
+| PRICE-04 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Complete |
+| PRICE-05 | Phase 6 — Price Comparison | Phase 9 — Frontend Dashboard | Complete |
 | DASH-01 | Phase 5 + Phase 6 (API) | Phase 9 — Frontend Dashboard | Pending |
 | DASH-02 | Phase 6 — Price Comparison (API) | Phase 9 — Frontend Dashboard | Pending |
 | DASH-03 | Phase 4 + Phase 6 (API) | Phase 9 — Frontend Dashboard | Pending |
