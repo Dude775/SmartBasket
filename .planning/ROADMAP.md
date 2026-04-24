@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Docker Compose, Flask skeleton, MongoDB connection, health endpoint
 - [x] **Phase 2: Authentication** - Register/login endpoints, JWT, household model, bcrypt
-- [ ] **Phase 3: Product Catalog** - Product model, ~200 Hebrew seed data, search endpoint
+- [x] **Phase 3: Product Catalog** - Product model, ~200 Hebrew seed data, search endpoint
 - [ ] **Phase 4: Basket Management** - CRUD baskets, 3 template sizes, basket history
 - [ ] **Phase 5: Prediction Engine** - Frequency analysis, shelf life override, confidence scoring, /api/predictions/*
 - [ ] **Phase 6: Price Comparison** - Mock prices for 3 chains, compare endpoints, v2-extensible architecture
@@ -59,9 +59,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 02-01-PLAN.md � User model, Household model, bcrypt password hashing
-- [ ] 02-02-PLAN.md � Register + login endpoints, PyJWT token generation/validation
-- [ ] 02-03-PLAN.md � JWT @require_auth decorator, /api/auth/me, household join flow
+- [ ] 02-01-PLAN.md — User model, Household model, bcrypt password hashing
+- [ ] 02-02-PLAN.md — Register + login endpoints, PyJWT token generation/validation
+- [ ] 02-03-PLAN.md — JWT @require_auth decorator, /api/auth/me, household join flow
 
 ---
 
@@ -74,12 +74,12 @@ Plans:
   2. `GET /api/products?q=חלב` returns matching products with Hebrew names, categories, and shelf life data
   3. Every product has `category`, `sub_category`, and `avg_shelf_life_days` populated
   4. `GET /api/products/:id` returns a single product or HTTP 404 if not found
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 03-01: Product model (PyMongo), seeder script with ~200 Hebrew products
-- [ ] 03-02: Products Blueprint — GET /api/products (search/filter) + GET /api/products/:id
-- [ ] 03-03: Seeder integration on app startup (idempotent — runs only if collection is empty)
+- [x] 03-01-PLAN.md — Product model (PyMongo, static methods) + 200+ Hebrew products seed data file
+- [x] 03-02-PLAN.md — Products Blueprint: GET /api/products (search/filter) + GET /api/products/:id
+- [x] 03-03-PLAN.md — Seeder integration in create_app() startup (idempotent, runs only if collection empty)
 
 ---
 
@@ -227,7 +227,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-04-24 |
 | 2. Authentication | 3/3 | Complete | 2026-04-24 |
-| 3. Product Catalog | 0/3 | Not started | - |
+| 3. Product Catalog | 3/3 | Complete | 2026-04-24 |
 | 4. Basket Management | 0/3 | Not started | - |
 | 5. Prediction Engine | 0/3 | Not started | - |
 | 6. Price Comparison | 0/3 | Not started | - |
@@ -238,4 +238,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 ---
 *Roadmap created: 2026-04-24*
-*Last updated: 2026-04-24 — Phase 2 complete (6/30 plans executed)*
+*Last updated: 2026-04-24 — Phase 3 complete (9/30 plans total, 9 executed)*
