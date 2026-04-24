@@ -7,3 +7,4 @@ from . import auth  # noqa: E402, F401 — registers /auth/register and /auth/lo
 from . import products  # noqa: E402, F401 — registers /products and /products/<id>
 from . import baskets  # noqa: E402, F401 — registers /baskets routes
 from . import predictions  # noqa: E402, F401 — registers /predictions routes
+from . import prices      # noqa: E402, F401 — registers /prices routes
