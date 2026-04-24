@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-04-24)
 
 **Core value:** Time saving — smart auto-generated weekly grocery list for Israeli families
-**Current focus:** Phase 3 — Phase 2 complete, ready to start shopping list phase
+**Current focus:** Phase 3 — Product catalog data layer + Blueprint + seeder
 
 ## Current Position
 
-Phase: 2 of 10 (Authentication) — COMPLETE
-Plan: 3 of 3 in phase (02-01, 02-02, 02-03 all done)
-Status: Phase complete — Phase 3 (shopping list) is next
-Last activity: 2026-04-24 — Completed 02-03-PLAN.md (JWT middleware + /me + /join)
+Phase: 3 of 10 (Product Catalog) — In progress
+Plan: 1 of 3 in phase (03-01 done, 03-02 and 03-03 pending)
+Status: In progress
+Last activity: 2026-04-24 — Completed 03-01-PLAN.md (Product model + 269 Hebrew seed products)
 
-Progress: [██░░░░░░░░] 20% (6/30 plans)
+Progress: [███░░░░░░░] 23% (7/30 plans)
 
 ## Performance Metrics
 
@@ -29,10 +29,11 @@ Progress: [██░░░░░░░░] 20% (6/30 plans)
 |-------|-------|-------|----------|
 | 01-foundation | 3/3 COMPLETE | 14 min | 4.7 min |
 | 02-authentication | 3/3 COMPLETE | ~12 min | ~4 min |
+| 03-product-catalog | 1/3 IN PROGRESS | ~8 min | ~8 min |
 
 **Recent Trend:**
-- Last 3 plans: 02-01 (~3 min), 02-02 (~5 min), 02-03 (~4 min)
-- Trend: Stable, ~4 min per plan
+- Last 3 plans: 02-02 (~5 min), 02-03 (~4 min), 03-01 (~8 min)
+- Trend: Stable, ~5 min per plan
 
 *Updated after each plan completion*
 
@@ -59,6 +60,9 @@ Recent decisions affecting current work:
 - Auth: @require_auth decorator validates Bearer JWT AND loads user in one step — g.current_user is full dict
 - Auth: 401 errors differentiated: TOKEN_EXPIRED vs UNAUTHORIZED — client can distinguish refresh vs re-login
 - Auth: join_household calls Household.add_member() + User.set_household() to sync both sides of relation
+- Catalog: Seed data in backend/app/data/ package (not inline in model) — clean separation
+- Catalog: Product.seed() returns int (count inserted) — caller can log startup info
+- Catalog: ensure_indexes() creates name + category indexes — called once on app startup
 
 ### Pending Todos
 
@@ -70,6 +74,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 02-03-PLAN.md
-Stopped at: Phase 2 complete — all auth plans done
-Resume file: None — continue with Phase 3 (shopping list)
+Last session: 2026-04-24 — Completed 03-01-PLAN.md
+Stopped at: Phase 3, plan 1 of 3 complete
+Resume file: None — continue with 03-02 (Products Blueprint — GET /api/products)
