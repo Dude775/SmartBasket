@@ -152,12 +152,12 @@ Plans:
   3. The login page submits to `POST /api/auth/login`; invalid credentials show a Hebrew error message
   4. All text renders right-to-left; Hebrew characters display correctly throughout the shell
   5. Navigating to a protected route while unauthenticated redirects to the login page
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 07-01: React+Vite+TypeScript+Tailwind setup, RTL Tailwind config, folder structure
-- [ ] 07-02: React Router setup, protected route wrapper, layout components
-- [ ] 07-03: Register page + Login page + API client (axios/fetch with JWT header injection)
+- [ ] 07-01-PLAN.md — Vite+React+TS+Tailwind scaffold, RTL config, Dockerfile+docker-compose update
+- [ ] 07-02-PLAN.md — React Router v6, AuthContext, ProtectedRoute, RTL Layout shell
+- [ ] 07-03-PLAN.md — Register + Login pages, axios API client with JWT injection
 
 ---
 
@@ -171,7 +171,7 @@ Plans:
   3. Selecting a template (couple / small family / large family) pre-fills the basket with the correct items
   4. Saving the basket navigates to the basket history page and shows the new basket at the top of the list
   5. Clicking a past basket opens a detail view showing all items, quantities, and the timestamp
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
 - [ ] 08-01: Product search component + basket builder state management
@@ -190,7 +190,7 @@ Plans:
   3. The price comparison table shows total cost for Shufersal, Rami Levy, and Osher Ad side-by-side; the cheapest is highlighted
   4. The spending trend indicator shows up/down/stable arrow compared to the last 3 baskets with a Hebrew label
   5. User can accept the predicted basket directly from the dashboard, which saves it and refreshes history
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
 - [ ] 09-01: Predicted basket component with confidence badges
@@ -209,7 +209,7 @@ Plans:
   3. The complete user journey works end-to-end: register → build basket → save 3 baskets → see predictions → compare prices
   4. `docker-compose down -v && docker-compose up` reseeds correctly and the app functions from a clean state
   5. README documents setup, environment variables, and the full API surface
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
 - [ ] 10-01: End-to-end manual test pass; fix any integration gaps between frontend API calls and backend responses
