@@ -9,12 +9,12 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 
 ## Current Position
 
-Phase: 5 of 10 (Prediction Engine) — COMPLETE
-Plan: 3 of 3 in phase (done: 05-01, 05-02, 05-03)
-Status: Phase 5 complete
-Last activity: 2026-04-24 — Completed 05-03-PLAN.md (prediction API endpoints)
+Phase: 6 of 10 (Price Comparison) — In progress
+Plan: 1 of 3 in current phase (done: 06-01)
+Status: In progress
+Last activity: 2026-04-24 — Completed 06-01-PLAN.md (Price model and seed data)
 
-Progress: [█████░░░░░] 50% (15/30 plans)
+Progress: [█████░░░░░] 53% (16/30 plans)
 
 ## Performance Metrics
 
@@ -80,6 +80,9 @@ Recent decisions affecting current work:
 - Prediction: minimum 3 saved baskets required before predict() returns results
 - Prediction API: insufficient history returns 200 with status='insufficient_history' (not 4xx) — client can show onboarding UI
 - Prediction API: insights text strings built at API layer (not model layer) — model stays data-only
+- Price: prices_seed.py covers all 269 products (not 200 as planned — products grew in phases 01-05)
+- Price: seed() resolves product names to ObjectIds at runtime — portable across DB instances
+- Price: compound unique index (product_id, chain) enforces one price per product per chain
 
 ### Pending Todos
 
@@ -91,6 +94,6 @@ None blocking. Note: WSL2 disabled in current bash environment — Docker tests 
 
 ## Session Continuity
 
-Last session: 2026-04-24 — Completed 05-03-PLAN.md (prediction API endpoints — Phase 5 COMPLETE)
-Stopped at: Phase 5 complete — continue with Phase 6
-Resume file: None — continue with Phase 6 (next phase in roadmap)
+Last session: 2026-04-24 — Completed 06-01-PLAN.md (Price model and seed data)
+Stopped at: Phase 6 plan 1 complete — continue with 06-02
+Resume file: None — continue with 06-02-PLAN.md
