@@ -24,6 +24,9 @@ class Price:
         Price.collection().create_index(
             [("product_id", 1), ("chain", 1)], unique=True
         )
+        # v2 extensibility: When branch-level pricing is added, change the unique index to:
+        # Price.collection().create_index([("product_id", 1), ("chain", 1), ("branch_id", 1)], unique=True)
+        # The 'chain' secondary index remains valid for any number of chains — no migration needed.
         Price.collection().create_index("chain")
 
     @staticmethod
@@ -50,8 +53,14 @@ class Price:
             docs.append({
                 "product_id": pid,
                 "chain": entry["chain"],
+                # v2: branch_id will be a branch identifier string (e.g., "store-42-tlv").
+                # Chain-wide prices (v1 mock) use branch_id=None.
+                # Branch-specific prices override chain-wide prices for a given branch.
                 "branch_id": None,
                 "price": entry["price"],
+                # v2: promo_price is the sale price when a promotion is active.
+                # The API uses promo_price if available (see prices.py _build_compare_response).
+                # Real promo data comes from the IL supermarket XML price feeds.
                 "promo_price": None,
                 "updated_at": now,
             })
