@@ -31,8 +31,9 @@ class Prediction:
             .sort("saved_at", 1)
         )
 
-        # Build product_id -> list of saved_at datetimes
+        # Build product_id -> list of saved_at datetimes and quantities
         product_dates: Dict[str, List[datetime]] = {}
+        product_quantities: Dict[str, List[int]] = {}
         for doc in cursor:
             saved_at = doc.get("saved_at")
             if saved_at is None:
@@ -43,11 +44,15 @@ class Prediction:
                     continue
                 if pid not in product_dates:
                     product_dates[pid] = []
+                    product_quantities[pid] = []
                 product_dates[pid].append(saved_at)
+                product_quantities[pid].append(item.get("quantity", 1))
 
         results = []
         for product_id, dates in product_dates.items():
             appearances = sorted(dates)
+            quantities = product_quantities[product_id]
+            avg_qty = max(1, round(sum(quantities) / len(quantities)))
             results.append(
                 {
                     "product_id": product_id,
@@ -55,6 +60,7 @@ class Prediction:
                     "last_purchased": appearances[-1],
                     "first_purchased": appearances[0],
                     "appearances": appearances,
+                    "avg_quantity": avg_qty,
                 }
             )
 
@@ -91,6 +97,7 @@ class Prediction:
                     "last_purchased": entry["last_purchased"],
                     "first_purchased": entry["first_purchased"],
                     "avg_interval_days": avg_interval_days,
+                    "avg_quantity": entry.get("avg_quantity", 1),
                 }
             )
 
@@ -144,8 +151,8 @@ class Prediction:
         # Step 2 — Get frequency data
         frequency_data = Prediction.analyze(household_id)
 
-        # Step 3 — Today's date (UTC, timezone-aware)
-        today = datetime.now(timezone.utc)
+        # Step 3 — Today's date (UTC naive, matching PyMongo's naive datetime returns)
+        today = datetime.utcnow()
 
         results = []
         for entry in frequency_data:
@@ -172,16 +179,21 @@ class Prediction:
                     # If already included by Rule A, keep reason = "frequency"
 
             if included:
+                product_name = (product or {}).get("name") or entry["product_id"]
+                confidence_pct = round(entry["appearance_count"] / saved_count * 100)
                 results.append(
                     {
                         "product_id": entry["product_id"],
+                        "product_name": product_name,
                         "confidence": Prediction.score_confidence(
                             entry["appearance_count"], entry["avg_interval_days"], reason
                         ),
+                        "confidence_pct": confidence_pct,
                         "reason": reason,
                         "avg_interval_days": entry["avg_interval_days"],
                         "last_purchased": entry["last_purchased"].isoformat(),
                         "appearance_count": entry["appearance_count"],
+                        "quantity": entry.get("avg_quantity", 1),
                     }
                 )
 
