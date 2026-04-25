@@ -29,3 +29,9 @@ mongo_data/
 # OS
 .DS_Store
 Thumbs.db
+
+# Claude Code / GSD
+.planning/
+.claude/
+CLAUDE.md
+מחקר*.md
